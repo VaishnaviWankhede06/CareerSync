@@ -1,3 +1,4 @@
+
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient, models
 
@@ -7,11 +8,26 @@ from app.data.learning_resources import LEARNING_RESOURCES
 # Configuration
 COLLECTION_NAME = "career_learning_resources"
 VECTOR_SIZE = 384
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
-# Load embedding model
-embedding_model = SentenceTransformer(
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
+# Lazy-loaded embedding model
+_embedding_model = None
+
+
+def get_embedding_model():
+    global _embedding_model
+
+    if _embedding_model is None:
+        print("Loading Sentence Transformer model...")
+
+        _embedding_model = SentenceTransformer(
+            MODEL_NAME,
+            device="cpu"
+        )
+
+        print("Sentence Transformer model loaded successfully.")
+
+    return _embedding_model
 
 
 # Initialize local Qdrant database
@@ -46,7 +62,8 @@ def index_learning_resources():
             for resource in LEARNING_RESOURCES
         ]
 
-        embeddings = embedding_model.encode(texts).tolist()
+        model = get_embedding_model()
+        embeddings = model.encode(texts).tolist()
 
         points = [
             models.PointStruct(
@@ -78,7 +95,8 @@ def retrieve_learning_resources(query: str, limit: int = 5):
     try:
         initialize_collection(client)
 
-        query_embedding = embedding_model.encode(query).tolist()
+        model = get_embedding_model()
+        query_embedding = model.encode(query).tolist()
 
         results = client.query_points(
             collection_name=COLLECTION_NAME,
