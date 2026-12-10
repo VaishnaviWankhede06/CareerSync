@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Navbar from "./components/shared/Navbar";
+
 import Login from "./components/auth/Login";
 import Signup from "./components/auth/Signup";
 import Home from "./components/Home";
@@ -14,9 +14,12 @@ import AdminJobs from "./components/admin/AdminJobs";
 import PostJob from "./components/admin/PostJob";
 import Applicants from "./components/admin/Applicants";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
-import About from "./components/About";
+
 import StudentNotifications from "./components/StudentNotifications";
 import AppliedJobTable from "./components/AppliedJobTable";
+import ResumeAnalyzer from "./components/ai/ResumeAnalyzer";
+import LearningRoadmap from "./components/ai/LearningRoadmap";
+import MyRoadmaps from "./components/ai/MyRoadmaps";
 const appRouter = createBrowserRouter([
   {
     path: "/",
@@ -46,9 +49,21 @@ const appRouter = createBrowserRouter([
     path: "/profile",
     element: <Profile />,
   },
+  // {
+  //   path: "/aboutus",
+  //   element: <About />,
+  // },
   {
-    path: "/aboutus",
-    element: <About />,
+    path: "/resume-analyzer",
+    element: <ResumeAnalyzer />,
+  },
+  {
+    path: "/learning-roadmap",
+    element: <LearningRoadmap />
+  },
+  {
+    path: "/my-roadmaps",
+    element: <MyRoadmaps />,
   },
    {
     path: "/notification",

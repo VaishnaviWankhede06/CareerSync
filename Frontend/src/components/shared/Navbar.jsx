@@ -93,9 +93,9 @@ const Navbar = () => {
                 <li className="text-black hover:text-purple-800">
                   <Link to="/browse">Browse</Link>
                 </li>
-                <li className="text-black hover:text-purple-800">
+                {/* <li className="text-black hover:text-purple-800">
                   <Link to="/aboutus">About Us</Link>
-                </li>
+                </li> */}
                  <li className="text-black hover:text-purple-800">
                   <Link to="/appliedjobs">Applied Jobs</Link>
                 </li>

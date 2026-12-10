@@ -1,0 +1,18 @@
+# Virtual environments
+venv/
+venv312/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local vector database
+qdrant_data/
+
+# Model cache
+.cache/
