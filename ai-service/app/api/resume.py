@@ -4,8 +4,10 @@ from app.services.pdf_service import extract_text_from_pdf
 from app.services.resume_ai_service import analyze_resume
 from app.services.job_match_service import (
     analyze_job_match,
-    calculate_job_match_score
+    calculate_job_match_score,
+    calculate_required_skills_score
 )
+import traceback
 
 router = APIRouter(
     prefix="/api/v1/resume",
@@ -193,12 +195,14 @@ async def match_resume_with_job(
 
         # Calculate score using Python
         match_score = calculate_job_match_score(analysis)
+        required_skills_score = calculate_required_skills_score(analysis)
 
         return {
-            "success": True,
-            "filename": file.filename,
-            "job_match_score": match_score,
-            "analysis": analysis.model_dump()
+           "success": True,
+           "filename": file.filename,
+           "job_match_score": match_score,
+           "required_skills_score": required_skills_score,
+           "analysis": analysis.model_dump()
         }
 
     except HTTPException:
@@ -212,7 +216,7 @@ async def match_resume_with_job(
 
     except Exception as error:
         print("Job matching error:", str(error))
-
+        traceback.print_exc()
         raise HTTPException(
             status_code=502,
             detail="Job matching failed. Please try again."

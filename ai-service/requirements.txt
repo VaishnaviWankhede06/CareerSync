@@ -9,7 +9,4 @@ python-multipart
 langchain
 langchain-google-genai
 langgraph
-torch==2.6.0+cpu
-sentence-transformers
-qdrant-client
 pymupdf

@@ -212,7 +212,20 @@ const ResumeAnalyzer = () => {
                                         <span className="text-2xl">/100</span>
                                     </p>
                                 </div>
+ 
+                                {mode === "job" && (
+    <div>
+        <p className="text-sm text-gray-500">
+            Required Skills Score
+        </p>
 
+        <p className="text-3xl font-bold text-green-600">
+            {result.required_skills_score ?? 0}
+            <span className="text-lg">/100</span>
+        </p>
+    </div>
+)}
+                                
                                 {mode === "resume" && (
                                     <div className="flex-1">
                                         {Object.entries(

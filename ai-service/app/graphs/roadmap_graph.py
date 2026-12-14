@@ -177,23 +177,76 @@ def generate_roadmap_node(state: RoadmapState) -> dict:
 from app.schemas.roadmap import PersonalizedRoadmap
 
 
+# def validate_roadmap_node(state: RoadmapState) -> dict:
+#     """
+#     Validate the generated roadmap before returning it.
+#     """
+
+#     try:
+#         roadmap = PersonalizedRoadmap.model_validate(
+#             state["generated_roadmap"]
+#         )
+
+#         # Ensure the requested duration is respected.
+#         if len(roadmap.roadmap) != state["duration_weeks"]:
+#             raise ValueError(
+#                 "Generated roadmap does not match requested duration."
+#             )
+
+#         # Ensure every week has a valid sequential number.
+#         expected_weeks = list(
+#             range(1, state["duration_weeks"] + 1)
+#         )
+
+#         actual_weeks = [
+#             week.week for week in roadmap.roadmap
+#         ]
+
+#         if actual_weeks != expected_weeks:
+#             raise ValueError(
+#                 "Roadmap week numbers must be sequential."
+#             )
+
+#         # Ensure the requested skill is preserved.
+#         if roadmap.skill.strip().lower() != state["skill"].strip().lower():
+#             raise ValueError(
+#                 "Generated roadmap skill does not match requested skill."
+#             )
+
+#         return {
+#             "generated_roadmap": roadmap.model_dump(),
+#             "error": None
+#         }
+
+#     except Exception as error:
+#         return {
+#             "error": f"Roadmap validation failed: {str(error)}"
+#         }
+
+
+
 def validate_roadmap_node(state: RoadmapState) -> dict:
     """
     Validate the generated roadmap before returning it.
     """
+
+    # Stop validation if an earlier node failed.
+    if state.get("error"):
+        return {
+            "generated_roadmap": {},
+            "error": state["error"]
+        }
 
     try:
         roadmap = PersonalizedRoadmap.model_validate(
             state["generated_roadmap"]
         )
 
-        # Ensure the requested duration is respected.
         if len(roadmap.roadmap) != state["duration_weeks"]:
             raise ValueError(
                 "Generated roadmap does not match requested duration."
             )
 
-        # Ensure every week has a valid sequential number.
         expected_weeks = list(
             range(1, state["duration_weeks"] + 1)
         )
@@ -207,7 +260,6 @@ def validate_roadmap_node(state: RoadmapState) -> dict:
                 "Roadmap week numbers must be sequential."
             )
 
-        # Ensure the requested skill is preserved.
         if roadmap.skill.strip().lower() != state["skill"].strip().lower():
             raise ValueError(
                 "Generated roadmap skill does not match requested skill."
@@ -222,6 +274,7 @@ def validate_roadmap_node(state: RoadmapState) -> dict:
         return {
             "error": f"Roadmap validation failed: {str(error)}"
         }
+
 
 def build_roadmap_graph():
     """
