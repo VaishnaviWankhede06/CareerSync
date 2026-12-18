@@ -10,3 +10,5 @@ langchain
 langchain-google-genai
 langgraph
 pymupdf
+sentence-transformers
+qdrant-client

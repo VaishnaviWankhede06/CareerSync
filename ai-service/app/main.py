@@ -8,6 +8,8 @@ from app.services.gemini_service import generate_ai_response
 from app.api.resume import router as resume_router
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.roadmap import router as roadmap_router
+from app.api import rag
+from app.api import document_upload
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -30,6 +32,8 @@ app.add_middleware(
 
 app.include_router(resume_router)
 app.include_router(roadmap_router)
+app.include_router(rag.router)
+app.include_router(document_upload.router)
 @app.get("/")
 def home():
     return {

@@ -20,6 +20,8 @@ import AppliedJobTable from "./components/AppliedJobTable";
 import ResumeAnalyzer from "./components/ai/ResumeAnalyzer";
 import LearningRoadmap from "./components/ai/LearningRoadmap";
 import MyRoadmaps from "./components/ai/MyRoadmaps";
+import AIDocumentChat from "./components/ai/AIDocumentChat";
+
 const appRouter = createBrowserRouter([
   {
     path: "/",
@@ -61,6 +63,10 @@ const appRouter = createBrowserRouter([
     path: "/learning-roadmap",
     element: <LearningRoadmap />
   },
+  {
+  path: "/ai-chat",
+  element: <AIDocumentChat />,
+},
   {
     path: "/my-roadmaps",
     element: <MyRoadmaps />,

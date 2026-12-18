@@ -11,6 +11,7 @@ import { createServer } from "http";
 import { initializeSocket } from "./utils/socket";
 import notificationRoute from "./routes/notification.route";
 import roadmapRoute from "./routes/roadmap.route";
+import aiRoute from "./routes/ai.route";
 
 dotenv.config({});
 
@@ -44,6 +45,7 @@ app.use("/api/v1/job", jobRoute);
 app.use("/api/v1/application", applicationRoute);
 app.use("/api/v1/notifications", notificationRoute);
 app.use("/api/v1/roadmaps", roadmapRoute);
+app.use("/api/v1/ai", aiRoute);
 
 // app.listen(PORT, () => {
 //   connectDB();

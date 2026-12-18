@@ -1,0 +1,25 @@
+React Fundamentals
+
+React is a JavaScript library used to build user interfaces.
+
+Components:
+React applications are built using reusable components.
+Components help divide the UI into smaller independent parts.
+
+Props:
+Props are used to pass data from parent components to child components.
+
+State:
+State stores data that can change over time.
+React useState hook is used to manage component state.
+
+Hooks:
+useState manages state.
+useEffect handles side effects.
+useContext shares data across components.
+
+React Router:
+React Router is used for navigation between pages in a React application.
+
+Redux Toolkit:
+Redux Toolkit helps manage global application state.

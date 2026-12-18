@@ -1,0 +1,26 @@
+JavaScript Fundamentals
+
+JavaScript is a programming language used to create interactive web applications.
+
+Variables:
+Variables store data values.
+JavaScript provides var, let, and const for variable declarations.
+Const is used when a variable should not be reassigned.
+Let is used when a variable needs to be reassigned.
+
+Data Types:
+JavaScript has primitive data types such as string, number, boolean, undefined, null, bigint, and symbol.
+Objects and arrays are non-primitive data types.
+
+Functions:
+Functions are reusable blocks of code designed to perform specific tasks.
+Arrow functions provide a shorter syntax for writing functions.
+
+Promises:
+Promises handle asynchronous operations.
+A Promise can be pending, fulfilled, or rejected.
+Async and await provide a cleaner way to work with promises.
+
+DOM:
+The Document Object Model represents the structure of an HTML document.
+JavaScript can use the DOM to access and modify HTML elements.

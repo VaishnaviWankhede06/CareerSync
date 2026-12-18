@@ -102,6 +102,9 @@ const Navbar = () => {
                 <li className="text-black hover:text-purple-800">
                   <Link to="/notification">Notification</Link>
                 </li>
+                <li className="text-black hover:text-purple-800">
+  <Link to="/ai-chat">AI Document Chat</Link>
+</li>
               </>
             )}
           </ul>
